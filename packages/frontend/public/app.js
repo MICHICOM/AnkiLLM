@@ -1,18 +1,18 @@
 const languageNames = {
   ja: {
-    English: "英誁E(English)",
-    Japanese: "日本誁E(Japanese)",
-    German: "ドイチE��E(German)",
-    French: "フランス誁E(French)",
-    Spanish: "スペイン誁E(Spanish)",
-    Italian: "イタリア誁E(Italian)",
-    Chinese: "中国誁E(Chinese)",
-    Korean: "韓国誁E(Korean)",
-    Russian: "ロシア誁E(Russian)",
-    Portuguese: "ポルトガル誁E(Portuguese)",
-    Dutch: "オランダ誁E(Dutch)",
-    Arabic: "アラビア誁E(Arabic)",
-    "Auto-detect": "自動検�E (Auto)"
+    English: "英語 (English)",
+    Japanese: "日本語 (Japanese)",
+    German: "ドイツ語 (German)",
+    French: "フランス語 (French)",
+    Spanish: "スペイン語 (Spanish)",
+    Italian: "イタリア語 (Italian)",
+    Chinese: "中国語 (Chinese)",
+    Korean: "韓国語 (Korean)",
+    Russian: "ロシア語 (Russian)",
+    Portuguese: "ポルトガル語 (Portuguese)",
+    Dutch: "オランダ語 (Dutch)",
+    Arabic: "アラビア語 (Arabic)",
+    "Auto-detect": "自動検出 (Auto)"
   },
   en: {
     English: "English",
@@ -33,97 +33,95 @@ const languageNames = {
 
 const translations = {
   ja: {
-    app_lang_label: "シスチE��言誁E,
-    model_label: "AIモチE��",
-    get_api_key: "APIキーの取得�EこちらかめE(Get API Key)",
-    model_31_lite: "Gemini 3.1 Flash Lite (推奨・1日500囁E",
-    model_25_flash: "Gemini 2.5 Flash (1日20囁E",
-    model_35_flash: "Gemini 3.5 Flash (最新・1日20囁E",
-    settings: "チE��キ設宁E,
-    settings_title: "アプリ設宁E,
-    licenses_btn: "クレジチE��とライセンス",
-    licenses_title: "クレジチE��とライセンス",
-    save: "保孁E,
-    api_key_tip: "キーはローカル環墁E�E <code>.env</code> ファイルに安�Eに保存されます、E,
-    deck_label: "登録先デチE�� (Deck)",
-    no_decks: "チE��キがありません (No decks)",
+    app_lang_label: "システム言語",
+    model_label: "AIモデル",
+    get_api_key: "APIキーの取得はこちらから (Get API Key)",
+    model_35_lite: "Gemini 3.5 Flash-Lite (推奨・1日500回)",
+    model_38_flash: "Gemini 3.8 Flash (最新・高精度・1日20回)",
+    settings: "デッキ設定",
+    settings_title: "アプリ設定",
+    licenses_btn: "クレジットとライセンス",
+    licenses_title: "クレジットとライセンス",
+    save: "保存",
+    api_key_tip: "キーはローカル環境の <code>.env</code> ファイルに安全に保存されます。",
+    deck_label: "登録先デッキ (Deck)",
+    no_decks: "デッキがありません (No decks)",
     loading: "ロード中...",
-    input_label: "単語�E劁E,
-    learn_label: "学ぶ言誁E,
-    explain_label: "説明�E言誁E,
-    word_label: "単語を入劁E,
-    word_placeholder: "侁E ephemeral, Haus, éphémère",
+    input_label: "単語入力",
+    learn_label: "学ぶ言語",
+    explain_label: "説明の言語",
+    word_label: "単語を入力",
+    word_placeholder: "例: ephemeral, Haus, éphémère",
     generate_btn: "カードを作る",
-    generating: "生�E中...",
-    recent_title: "最近追加した単誁E,
-    recent_empty: "こ�EセチE��ョンで追加されたカード�Eありません",
-    preview_title: "生�Eプレビュー",
-    preview_placeholder: "単語を入力して生�Eすると、ここにAnkiカード�Eプレビューが表示されます、E,
+    generating: "生成中...",
+    recent_title: "最近追加した単語",
+    recent_empty: "このセッションで追加されたカードはありません",
+    preview_title: "生成プレビュー",
+    preview_placeholder: "単語を入力して生成すると、ここにAnkiカードのプレビューが表示されます。",
     tab_front: "表面 (Front)",
     tab_back: "裏面 (Back)",
-    tab_details: "詳細チE�Eタ",
+    tab_details: "詳細データ",
     tab_general: "一般",
-    tab_env: "環墁E��宁E,
-    tab_ext: "拡張機�E",
+    tab_env: "環境設定",
+    tab_ext: "拡張機能",
     preview_front_tag: "Anki 表面プレビュー",
     preview_back_tag: "Anki 裏面プレビュー",
     field_base: "原型 (Base Form)",
-    field_article: "冠詁E(Article)",
+    field_article: "冠詞 (Article)",
     field_gender: "性別 (Gender)",
-    gender_none: "なぁE(None)",
+    gender_none: "なし (None)",
     gender_masc: "男性 (Masculine)",
     gender_fem: "女性 (Feminine)",
     gender_neuter: "中性 (Neuter)",
     field_meaning: "意味 (Meaning)",
     field_core: "コアイメージ (Core Image)",
-    field_etymology: "語溁E(Etymology)",
+    field_etymology: "語源 (Etymology)",
     field_example_org: "例文 [学習言語] (Example Original)",
     field_example_tr: "例文 [説明言語] (Example Translation)",
-    edit_tip: "💡 登録前にチE�Eタを微調整できます。調整した冁E��は「裏面プレビュー」に即時反映されます、E,
+    edit_tip: "💡 登録前にデータを微調整できます。調整した内容は「裏面プレビュー」に即時反映されます。",
     register_btn: "カードを登録する",
-    new_deck_title: "新しいチE��キの作�E",
-    new_deck_desc: "作�EするチE��キ名を入力してください�E�ネストする階層は \"English::Vocab\" のようにコロン2つで区刁E��て持E��できます）、E,
+    new_deck_title: "新しいデッキの作成",
+    new_deck_desc: "作成するデッキ名を入力してください（ネストする階層は \"English::Vocab\" のようにコロン2つで区切って指定できます）。",
     cancel: "キャンセル",
-    create: "作�E",
+    create: "作成",
     status_connected: "接続中",
-    status_disconnected: "未接綁E,
-    status_configured: "設定渁E,
-    status_missing: "未設宁E,
-    status_connected_desc: "AnkiConnectと接続されてぁE��ぁE,
-    status_disconnected_desc: "AnkiConnectが見つかりません、Enkiが起動しており、アドオンがインスト�EルされてぁE��ことを確認してください、E,
-    toast_api_key_required: "APIキーを�E力してください、E,
-    toast_api_key_saved: "APIキーを保存しました、E,
-    toast_server_error: "サーバ�Eとの通信に失敗しました、E,
-    toast_anki_disconnected: "Ankiに接続されてぁE��せん、E,
-    toast_enter_deck_name: "チE��キ名を入力してください、E,
-    toast_deck_created: "チE��キ \"{name}\" を作�Eしました、E,
-    toast_gemini_key_required: "Gemini APIキーを設定してください、E,
-    toast_gen_complete: "カード�E生�Eが完亁E��ました�E�E,
-    toast_select_deck: "登録先デチE��を選択してください、E,
-    toast_add_success: "AnkiチE��キ \"{name}\" に登録しました�E�E,
+    status_disconnected: "未接続",
+    status_configured: "設定済",
+    status_missing: "未設定",
+    status_connected_desc: "AnkiConnectと接続されています",
+    status_disconnected_desc: "AnkiConnectが見つかりません。Ankiが起動しており、アドオンがインストールされていることを確認してください。",
+    toast_api_key_required: "APIキーを入力してください。",
+    toast_api_key_saved: "APIキーを保存しました。",
+    toast_server_error: "サーバーとの通信に失敗しました。",
+    toast_anki_disconnected: "Ankiに接続されていません。",
+    toast_enter_deck_name: "デッキ名を入力してください。",
+    toast_deck_created: "デッキ \"{name}\" を作成しました。",
+    toast_gemini_key_required: "Gemini APIキーを設定してください。",
+    toast_gen_complete: "カードの生成が完了しました！",
+    toast_select_deck: "登録先デッキを選択してください。",
+    toast_add_success: "Ankiデッキ \"{name}\" に登録しました！",
     toast_add_error: "登録エラー: ",
-    update_available: "新しいアチE�EチE�Eト！Elatest}�E�が利用可能です、Enダウンロードしてインスト�Eルしますか�E�\n(現在のバ�Eジョン: {current})",
-    update_downloading: "アチE�EチE�Eト�Eダウンロードを開始しまぁE..",
-    update_ready: "ダウンロード完亁E��インスト�Eルを開始しまぁE..",
-    update_plugin_error: "忁E��なプラグインがロードされてぁE��せん",
-    update_error: "アチE�EチE�Eト�E確認�E処琁E��にエラーが発生しました: ",
-    field_pos: "品詁E(Part of Speech)",
+    update_available: "新しいアップデート（{latest}）が利用可能です。\nダウンロードしてインストールしますか？\n(現在のバージョン: {current})",
+    update_downloading: "アップデートのダウンロードを開始します...",
+    update_ready: "ダウンロード完了。インストールを開始します...",
+    update_plugin_error: "必要なプラグインがロードされていません",
+    update_error: "アップデートの確認・処理中にエラーが発生しました: ",
+    field_pos: "品詞 (Part of Speech)",
     field_pronunciation: "発音記号 (Pronunciation)",
-    generate_custom_fields: "カスタムフィールドを生�Eする (消費ト�EクンↁE",
-    custom_fields_setting_title: "カスタムフィールチE,
-    custom_fields_setting_desc: "ここで設定した頁E��をAIが抽出しまぁE,
-    save_cf_btn: "フィールド設定を保孁E,
-    app_theme_label: "アプリチE�EチE,
-    card_theme_label: "カード�E力用CSS",
+    generate_custom_fields: "カスタムフィールドを生成する (消費トークン↑)",
+    custom_fields_setting_title: "カスタムフィールド",
+    custom_fields_setting_desc: "ここで設定した項目をAIが抽出します",
+    save_cf_btn: "フィールド設定を保存",
+    app_theme_label: "アプリテーマ",
+    card_theme_label: "カード出力用CSS",
     add_cf_btn: "追加"
   },
   en: {
     app_lang_label: "System Language",
     model_label: "AI Model",
     get_api_key: "Get API Key Here",
-    model_31_lite: "Gemini 3.1 Flash Lite (Recommended, 500/day)",
-    model_25_flash: "Gemini 2.5 Flash (20/day)",
-    model_35_flash: "Gemini 3.5 Flash (Latest, 20/day)",
+    model_35_lite: "Gemini 3.5 Flash-Lite (Recommended, 500/day)",
+    model_38_flash: "Gemini 3.8 Flash (Latest, higher quality, 20/day)",
     settings: "Deck Settings",
     settings_title: "App Settings",
     licenses_btn: "Credits & Licenses",
@@ -194,7 +192,7 @@ const translations = {
     update_error: "An error occurred during the update process: ",
     field_pos: "Part of Speech",
     field_pronunciation: "Pronunciation",
-    generate_custom_fields: "Generate Custom Fields (TokenↁE",
+    generate_custom_fields: "Generate Custom Fields (Token↑)",
     custom_fields_setting_title: "Custom Fields",
     custom_fields_setting_desc: "The AI will extract these items",
     save_cf_btn: "Save Custom Fields",
@@ -206,18 +204,18 @@ const translations = {
 
 // --- Hardcoded Anki Card Subtitles per Target Language ---
 const cardSubtitles = {
-  Japanese: { meaning: "意味", coreImage: "コアイメージ", etymology: "語溁E, example: "例文", inflectionTable: "活用・変化表" },
+  Japanese: { meaning: "意味", coreImage: "コアイメージ", etymology: "語源", example: "例文", inflectionTable: "活用・変化表" },
   English: { meaning: "Meaning", coreImage: "Core Image", etymology: "Etymology", example: "Example", inflectionTable: "Inflection Table" },
   German: { meaning: "Bedeutung", coreImage: "Kernbild", etymology: "Etymologie", example: "Beispiel", inflectionTable: "Deklination / Konjugation" },
   French: { meaning: "Signification", coreImage: "Image centrale", etymology: "Étymologie", example: "Exemple", inflectionTable: "Conjugaison / Déclinaison" },
   Spanish: { meaning: "Significado", coreImage: "Imagen central", etymology: "Etimología", example: "Ejemplo", inflectionTable: "Conjugación / Declinación" },
   Italian: { meaning: "Significato", coreImage: "Immagine centrale", etymology: "Etimologia", example: "Esempio", inflectionTable: "Coniugazione / Declinazione" },
-  Chinese: { meaning: "含乁E, coreImage: "核忁E��象", etymology: "词溁E, example: "例句", inflectionTable: "词形变化" },
-  Korean: { meaning: "�E�미", coreImage: "����E� �E��E��E�", etymology: "�E��E�E, example: "�E�문", inflectionTable: "���용���E },
-  Russian: { meaning: "ЗнасE�ние", coreImage: "КлюсE�вой образ", etymology: "ЭтимологисE, example: "Пример", inflectionTable: "Склонение / Спряжение" },
+  Chinese: { meaning: "含义", coreImage: "核心意象", etymology: "词源", example: "例句", inflectionTable: "词形变化" },
+  Korean: { meaning: "의미", coreImage: "핵심 이미지", etymology: "어원", example: "예문", inflectionTable: "활용표" },
+  Russian: { meaning: "Значение", coreImage: "Ключевой образ", etymology: "Этимология", example: "Пример", inflectionTable: "Склонение / Спряжение" },
   Portuguese: { meaning: "Significado", coreImage: "Imagem central", etymology: "Etimologia", example: "Exemplo", inflectionTable: "Conjugação / Declinação" },
   Dutch: { meaning: "Betekenis", coreImage: "Kernbeeld", etymology: "Etymologie", example: "Voorbeeld", inflectionTable: "Verbuiging / Vervoeging" },
-  Arabic: { meaning: "افE�E�فE�E, coreImage: "افE�ورة افE�ساسية", etymology: "أصفEافE�E�E�E�", example: "فE�افE, inflectionTable: "جدوفEافE�صريفE }
+  Arabic: { meaning: "المعنى", coreImage: "الصورة الأساسية", etymology: "أصل الكلمة", example: "مثال", inflectionTable: "جدول التصريف" }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -299,21 +297,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Toast Element
   const toast = document.getElementById('toast');
   const toastMessage = toast.querySelector('.toast-message');
+  let toastTimeout;
 
   // Initialize Language
   applyLanguage(state.appLang);
-
-  // Initialize Status checks with a short delay for Capacitor
-  checkSystemStatus();
-
-  // Re-check Anki connection when window gains or loses focus if disconnected
-  const handleWindowFocusBlur = () => {
-    if (!state.ankiConnected) {
-      checkSystemStatus();
-    }
-  };
-  window.addEventListener('focus', handleWindowFocusBlur);
-  window.addEventListener('blur', handleWindowFocusBlur);
 
   renderRecentCards();
 
@@ -326,7 +313,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (savedTargetLang && Array.from(targetLangSelect.options).some(o => o.value === savedTargetLang)) {
     targetLangSelect.value = savedTargetLang;
   }
-  const savedModel = localStorage.getItem('suguanki_model');
+  // Map retired model IDs saved by older versions to their current replacements
+  const legacyModelMap = {
+    'gemini-3.1-flash-lite': 'gemini-3.5-flash-lite',
+    'gemini-2.5-flash': 'gemini-3.5-flash-lite',
+    'gemini-3.5-flash': 'gemini-3.8-flash'
+  };
+  let savedModel = localStorage.getItem('suguanki_model');
+  if (savedModel && legacyModelMap[savedModel]) {
+    savedModel = legacyModelMap[savedModel];
+    localStorage.setItem('suguanki_model', savedModel);
+  }
   if (savedModel && Array.from(modelSelect.options).some(o => o.value === savedModel)) {
     modelSelect.value = savedModel;
   }
@@ -615,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isAndroidApp) {
         const plugins = window.Capacitor.Plugins;
         if (!plugins || !plugins.AnkiDroid) {
-          throw new Error("ネイチE��ブ�Eラグイン AnkiDroid が検�Eされませんでした、E);
+          throw new Error("ネイティブプラグイン AnkiDroid が検出されませんでした。");
         }
         const { AnkiDroid } = plugins;
         let permStatus = await AnkiDroid.checkPermission();
@@ -623,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
           permStatus = await AnkiDroid.requestPermission();
         }
         if (!permStatus.granted) {
-          throw new Error("AnkiDroidへのチE�Eタベ�Eスアクセス権限がありません。設定から許可してください、E);
+          throw new Error("AnkiDroidへのデータベースアクセス権限がありません。設定から許可してください。");
         }
       }
 
@@ -693,7 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (decks.length === 0) {
       const opt = document.createElement('option');
       opt.value = '';
-      opt.textContent = translations[state.appLang].no_decks || "チE��キがありません"; // Placeholder
+      opt.textContent = translations[state.appLang].no_decks || "デッキがありません"; // Placeholder
       deckSelect.appendChild(opt);
       return;
     }
@@ -727,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (isAndroidApp) {
-      alert("Android版ではアプリから直接チE��キを作�Eできません、Enお手数ですが、一度 AnkiDroid アプリを開ぁE��チE��キを作�Eしてから、�E度お試しください、E);
+      alert("Android版ではアプリから直接デッキを作成できません。\nお手数ですが、一度 AnkiDroid アプリを開いてデッキを作成してから、再度お試しください。");
       return;
     }
     deckModal.classList.remove('hide');
@@ -810,7 +807,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.createElement('input');
     input.type = 'text';
     input.value = val;
-    input.placeholder = '侁E Past Tense';
+    input.placeholder = '例: Past Tense';
     input.className = 'cf-item-input';
     input.style.flex = '1';
 
@@ -918,9 +915,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const apiKey = localStorage.getItem('suguanki_gemini_api_key');
         if (!apiKey) throw new Error("API Key is missing from localStorage");
         
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         let prompt = `Analyze the vocabulary word, phrase, or idiom: "${word}" in ${sourceLang}.
-You must return the dictionary base form (原型) of the expression in ${sourceLang} (if it's an idiom or phrasal verb, return its standard base form, e.g., 'kick the bucket', 'look forward to'), its part of speech (品詁E in ${sourceLang} (e.g., Idiom, Phrasal Verb, Noun, Verb, etc.), its pronunciation (発音記号) in IPA format, its meaning in ${targetLang}, the core image/essence (コアイメージ) of the expression in ${targetLang} (keep it concise and clear), the etymology/word origin (語溁E of the expression in ${targetLang} (explain prefixes, roots, or origin briefly. If it is a compound word (合�E誁E, explicitly state so and briefly explain its parts. If not applicable or unknown, explicitly state "不�E" (Unknown) and provide a very brief explanation. Do not output a single character or empty parentheses), and a helpful example sentence in ${sourceLang} with its translation in ${targetLang}.`;
+You must return the dictionary base form (原型) of the expression in ${sourceLang} (if it's an idiom or phrasal verb, return its standard base form, e.g., 'kick the bucket', 'look forward to'), its part of speech (品詞) in ${sourceLang} (e.g., Idiom, Phrasal Verb, Noun, Verb, etc.), its pronunciation (発音記号) in IPA format, its meaning in ${targetLang}, the core image/essence (コアイメージ) of the expression in ${targetLang} (keep it concise and clear), the etymology/word origin (語源) of the expression in ${targetLang} (explain prefixes, roots, or origin briefly. If it is a compound word (合成語), explicitly state so and briefly explain its parts. If not applicable or unknown, explicitly state "不明" (Unknown) and provide a very brief explanation. Do not output a single character or empty parentheses), and a helpful example sentence in ${sourceLang} with its translation in ${targetLang}. If the expression has conjugations, declensions, or plural forms, provide an HTML table showing them.`;
 
         const properties = {
           baseForm: { type: "STRING" },
@@ -931,7 +928,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
           meaning: { type: "STRING" },
           coreImage: { type: "STRING" },
           etymology: { type: "STRING" },
-          inflectionTable: { type: "STRING" },
+          inflectionTable: { type: "STRING", description: "A simple HTML table of conjugations, declensions, or plural forms if applicable. Otherwise an empty string." },
           exampleSentence: {
             type: "OBJECT",
             properties: { original: { type: "STRING" }, translation: { type: "STRING" } },
@@ -971,7 +968,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
 
         const response = await fetch(geminiUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify(payload),
         });
 
@@ -981,12 +978,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
         }
 
         const resData = await response.json();
-        if (!resData.candidates || resData.candidates.length === 0 || !resData.candidates[0].content || !resData.candidates[0].content.parts || resData.candidates[0].content.parts.length === 0) {
-          throw new Error('Invalid response structure from Gemini API');
-        }
-
-        const textResponse = resData.candidates[0].content.parts[0].text;
-        parsedData = JSON.parse(textResponse);
+        parsedData = extractGeminiJson(resData);
       } else {
         // Windows: Use local backend proxy
         const payload = {
@@ -1013,6 +1005,10 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
         parsedData = await response.json();
       }
 
+      if (!parsedData || typeof parsedData !== 'object' || !parsedData.exampleSentence) {
+        throw new Error('Gemini returned an incomplete result. Please try again.');
+      }
+
       state.currentData = parsedData;
       showToast(translations[state.appLang].toast_gen_complete, 'success');
 
@@ -1030,6 +1026,26 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       generateSpinner.classList.add('hide');
     }
   });
+
+  // Extract the JSON object from a Gemini generateContent response
+  function extractGeminiJson(resData) {
+    const candidate = resData && resData.candidates && resData.candidates[0];
+    if (!candidate) {
+      const blockReason = resData && resData.promptFeedback && resData.promptFeedback.blockReason;
+      throw new Error(blockReason ? `Gemini blocked the request (${blockReason})` : 'Invalid response structure from Gemini API');
+    }
+    const parts = (candidate.content && candidate.content.parts) || [];
+    // Skip thought parts and join every text part
+    const text = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
+    if (!text) {
+      throw new Error(`Gemini returned no content (finishReason: ${candidate.finishReason || 'unknown'})`);
+    }
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      throw new Error(`Failed to parse Gemini response as JSON (finishReason: ${candidate.finishReason || 'unknown'})`);
+    }
+  }
 
   // Populate Input Fields
   function populateFieldsEditor(data) {
@@ -1166,7 +1182,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       }
       
       if (res && res.cardsGenerated === 0) {
-        showToast("AnkiにチE�Eタは送信されましたが、カードが生�Eされませんでした、Enkiのノ�EトタイチE基本など)のフィールド設定を確認してください、E, 'error');
+        showToast("Ankiにデータは送信されましたが、カードが生成されませんでした。Ankiのノートタイプ(基本など)のフィールド設定を確認してください。", 'error');
       } else {
         showToast(translations[state.appLang].toast_add_success.replace('{name}', deckName), 'success');
       }
@@ -1385,10 +1401,14 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
 `;
   }
 
+  function getGenderClass(gender) {
+    return ['masculine', 'feminine', 'neuter'].includes(gender) ? `gender-${gender}` : '';
+  }
+
   // Construct card Front HTML for Anki
   function generateFrontHtml(data) {
     const showArticle = data.article && data.article.trim() !== '';
-    const genderClass = data.gender && data.gender !== 'none' ? `gender-${data.gender}` : '';
+    const genderClass = getGenderClass(data.gender);
     
     return getCardCss() + `
 <div class="anki-front-container">
@@ -1403,7 +1423,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
     const showArticle = data.article && data.article.trim() !== '';
     const showPos = data.partOfSpeech && data.partOfSpeech.trim() !== '';
     const showPronunciation = data.pronunciation && data.pronunciation.trim() !== '';
-    const genderClass = data.gender && data.gender !== 'none' ? `gender-${data.gender}` : '';
+    const genderClass = getGenderClass(data.gender);
     
     const targetLang = targetLangSelect ? targetLangSelect.value : 'English';
     const labels = cardSubtitles[targetLang] || cardSubtitles['English'];
@@ -1560,7 +1580,6 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
   }
 
   // Toast Notification handler
-  let toastTimeout;
   function showToast(message, type = 'info') {
     clearTimeout(toastTimeout);
     
@@ -1574,7 +1593,18 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
   }
 
   // --- Android Auto Updater ---
-  const CURRENT_APP_VERSION = "v1.0.0"; // Update this when releasing a new version
+  const CURRENT_APP_VERSION = "v1.0.3"; // Update this when releasing a new version
+
+  // Returns true if version a is newer than version b (e.g. "1.0.4" > "1.0.3")
+  function isNewerVersion(a, b) {
+    const pa = a.split('.').map(n => parseInt(n, 10) || 0);
+    const pb = b.split('.').map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const x = pa[i] || 0, y = pb[i] || 0;
+      if (x !== y) return x > y;
+    }
+    return false;
+  }
   
   async function checkForAndroidUpdate() {
     if (!isAndroidApp) return;
@@ -1584,13 +1614,14 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       
       const release = await response.json();
       const latestVersion = release.tag_name;
+      if (!latestVersion) return;
       
       const cleanLatest = latestVersion.replace(/^v/, '');
       const cleanCurrent = CURRENT_APP_VERSION.replace(/^v/, '');
       
-      if (latestVersion && cleanLatest !== cleanCurrent) {
+      if (isNewerVersion(cleanLatest, cleanCurrent)) {
         // Find APK asset
-        const apkAsset = release.assets.find(a => a.name.endsWith('.apk'));
+        const apkAsset = (release.assets || []).find(a => a.name.endsWith('.apk'));
         if (!apkAsset) return;
         
         const confirmMsg = translations[state.appLang].update_available
@@ -1629,6 +1660,19 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       showToast(translations[state.appLang].update_error + e.message, "error");
     }
   }
+
+  // Initialize Status checks (must run after every declaration above;
+  // calling it earlier hits the temporal dead zone of isAndroidApp etc.)
+  checkSystemStatus();
+
+  // Re-check Anki connection when window gains or loses focus if disconnected
+  const handleWindowFocusBlur = () => {
+    if (!state.ankiConnected) {
+      checkSystemStatus();
+    }
+  };
+  window.addEventListener('focus', handleWindowFocusBlur);
+  window.addEventListener('blur', handleWindowFocusBlur);
 
   // Check for updates on startup with a slight delay
   if (isAndroidApp) {

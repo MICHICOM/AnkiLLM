@@ -142,8 +142,18 @@ app.post('/api/anki/create-deck', async (req, res) => {
 });
 
 // 5. Generate Vocabulary Details with Gemini
+// Available models (see https://ai.google.dev/gemini-api/docs/models)
+const VALID_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+// Model IDs used by older app versions that are deprecated on the Gemini API
+const LEGACY_MODEL_MAP = {
+  'gemini-3.1-flash-lite': 'gemini-3.5-flash-lite',
+  'gemini-2.5-flash': 'gemini-3.5-flash-lite',
+  'gemini-3.5-flash': 'gemini-3.8-flash',
+};
+
 app.post('/api/generate', async (req, res) => {
-  const { word, sourceLang = 'English', targetLang = 'Japanese', model = 'gemini-2.5-flash', customFieldsList = [] } = req.body;
+  const { word, sourceLang = 'English', targetLang = 'Japanese', model = DEFAULT_MODEL, customFieldsList = [] } = req.body;
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
@@ -152,15 +162,15 @@ app.post('/api/generate', async (req, res) => {
   if (typeof word !== 'string' || !word || word.trim() === '') {
     return res.status(400).json({ error: 'Word is required and must be a string.' });
   }
-  if (!Array.isArray(customFieldsList)) {
-    return res.status(400).json({ error: 'customFieldsList must be an array.' });
+  if (!Array.isArray(customFieldsList) || !customFieldsList.every(f => typeof f === 'string')) {
+    return res.status(400).json({ error: 'customFieldsList must be an array of strings.' });
   }
 
-  // Ensure model is valid (prevent injection)
-  const validModels = ['gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash'];
-  const selectedModel = validModels.includes(model) ? model : 'gemini-3.1-flash-lite';
+  // Ensure model is valid (prevent injection). Retired model IDs are mapped to their replacements.
+  const requestedModel = LEGACY_MODEL_MAP[model] || model;
+  const selectedModel = VALID_MODELS.includes(requestedModel) ? requestedModel : DEFAULT_MODEL;
 
-  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${apiKey}`;
+  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent`;
 
   let prompt = `Analyze the vocabulary word, phrase, or idiom: "${word.trim()}" in ${sourceLang}.
 You must return the dictionary base form (原型) of the expression in ${sourceLang} (if it's an idiom or phrasal verb, return its standard base form, e.g., 'kick the bucket', 'look forward to'), its part of speech (品詞) in ${sourceLang} (e.g., Idiom, Phrasal Verb, Noun, Verb, etc.), its pronunciation (発音記号) in IPA format, its meaning in ${targetLang}, the core image/essence (コアイメージ) of the expression in ${targetLang} (keep it concise and clear), the etymology/word origin (語源) of the expression in ${targetLang} (explain prefixes, roots, or origin briefly. If it is a compound word (合成語), explicitly state so and briefly explain its parts. If not applicable or unknown, explicitly state "不明" (Unknown) and provide a very brief explanation. Do not output a single character or empty parentheses), and a helpful example sentence in ${sourceLang} with its translation in ${targetLang}. If the expression has conjugations, declensions, or plural forms, provide an HTML table showing them.`;
@@ -260,6 +270,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify(payload),
     });
@@ -270,14 +281,26 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
     }
 
     const data = await response.json();
-    
-    if (!data.candidates || data.candidates.length === 0 || !data.candidates[0].content || !data.candidates[0].content.parts || data.candidates[0].content.parts.length === 0) {
-      throw new Error('Invalid response structure from Gemini API');
+    const candidate = data.candidates && data.candidates[0];
+    if (!candidate) {
+      const blockReason = data.promptFeedback && data.promptFeedback.blockReason;
+      throw new Error(blockReason ? `Gemini blocked the request (${blockReason})` : 'Invalid response structure from Gemini API');
     }
 
-    const textResponse = data.candidates[0].content.parts[0].text;
-    const parsedData = JSON.parse(textResponse);
-    
+    // Skip thought parts and join every text part
+    const parts = (candidate.content && candidate.content.parts) || [];
+    const textResponse = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
+    if (!textResponse) {
+      throw new Error(`Gemini returned no content (finishReason: ${candidate.finishReason || 'unknown'})`);
+    }
+
+    let parsedData;
+    try {
+      parsedData = JSON.parse(textResponse);
+    } catch (e) {
+      throw new Error(`Failed to parse Gemini response as JSON (finishReason: ${candidate.finishReason || 'unknown'})`);
+    }
+
     res.json(parsedData);
   } catch (error) {
     console.error('Gemini API Error:', error.message);
