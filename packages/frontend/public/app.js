@@ -350,7 +350,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.documentElement.setAttribute('data-theme', savedAppTheme);
 
-  const savedCardTheme = localStorage.getItem('suguanki_card_theme') || 'default';
+  // Must match the fallback in getCardCss() so the setting shows the theme actually used
+  const savedCardTheme = localStorage.getItem('suguanki_card_theme') || 'modern-dark';
   if (cardThemeSelect && Array.from(cardThemeSelect.options).some(o => o.value === savedCardTheme)) {
     cardThemeSelect.value = savedCardTheme;
   }
@@ -360,14 +361,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const theme = appThemeSelect.value;
       localStorage.setItem('suguanki_app_theme', theme);
       document.documentElement.setAttribute('data-theme', theme);
-      updateThemePreviews();
     });
   }
 
   if (cardThemeSelect) {
     cardThemeSelect.addEventListener('change', () => {
       localStorage.setItem('suguanki_card_theme', cardThemeSelect.value);
-      updateThemePreviews();
       if (state.currentData) {
         updatePreview(state.currentData);
       }
@@ -767,8 +766,10 @@ document.addEventListener('DOMContentLoaded', () => {
       await callAnkiConnect('createDeck', { deck: deckName });
       showToast(translations[state.appLang].toast_deck_created.replace('{name}', deckName), 'success');
       
-      // Refresh decks list
-      state.decks.push(deckName);
+      // Refresh decks list (createDeck also succeeds for an existing deck)
+      if (!state.decks.includes(deckName)) {
+        state.decks.push(deckName);
+      }
       populateDecks(state.decks);
       deckSelect.value = deckName;
       localStorage.setItem('suguanki_selected_deck', deckName);

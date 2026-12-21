@@ -17,6 +17,16 @@ app.use((req, res, next) => {
   next();
 });
 
+// Reject requests whose Host header is not this machine (protects against DNS rebinding,
+// where a malicious site resolves its own domain to 127.0.0.1 to reach this server)
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
+app.use((req, res, next) => {
+  if (!ALLOWED_HOSTS.has(req.headers.host)) {
+    return res.status(403).json({ error: 'Forbidden host' });
+  }
+  next();
+});
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend/public')));
 
@@ -93,7 +103,8 @@ app.post('/api/config', (req, res) => {
 
     // Replace or append GEMINI_API_KEY
     if (envContent.includes('GEMINI_API_KEY=')) {
-      envContent = envContent.replace(/GEMINI_API_KEY=.*/, `GEMINI_API_KEY=${sanitizedKey}`);
+      // Use a replacer function so "$" sequences in the key are not treated as patterns
+      envContent = envContent.replace(/GEMINI_API_KEY=.*/, () => `GEMINI_API_KEY=${sanitizedKey}`);
     } else {
       envContent += `\nGEMINI_API_KEY=${sanitizedKey}\n`;
     }
