@@ -101,6 +101,8 @@ const translations = {
     toast_select_deck: "登録先デッキを選択してください。",
     toast_add_success: "Ankiデッキ \"{name}\" に登録しました！",
     toast_add_error: "登録エラー: ",
+    toast_anki_error: "Anki接続エラー: ",
+    toast_quota_exceeded: "Gemini APIの利用上限に達しました。時間をおくか、設定で別のモデルに切り替えてください。",
     update_available: "新しいアップデート（{latest}）が利用可能です。\nダウンロードしてインストールしますか？\n(現在のバージョン: {current})",
     update_downloading: "アップデートのダウンロードを開始します...",
     update_ready: "ダウンロード完了。インストールを開始します...",
@@ -185,6 +187,8 @@ const translations = {
     toast_select_deck: "Please select a target deck.",
     toast_add_success: "Registered to Anki deck \"{name}\"!",
     toast_add_error: "Registration error: ",
+    toast_anki_error: "Anki connection error: ",
+    toast_quota_exceeded: "Gemini API quota exceeded. Please wait or switch to another model in Settings.",
     update_available: "A new update ({latest}) is available.\nWould you like to download and install it?\n(Current version: {current})",
     update_downloading: "Downloading update...",
     update_ready: "Download complete. Starting installation...",
@@ -252,7 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const previewPlaceholder = document.getElementById('preview-placeholder');
   const previewContent = document.getElementById('preview-content');
-  const tabButtons = document.querySelectorAll('.tab-btn');
+  // Preview tabs only (settings tabs share the .tab-btn class but are handled separately)
+  const tabButtons = document.querySelectorAll('.tab-btn:not(.settings-tab-btn)');
   const previewContainers = document.querySelectorAll('.anki-preview-container');
   
   const previewFrontWord = document.getElementById('preview-front-word');
@@ -298,6 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toast = document.getElementById('toast');
   const toastMessage = toast.querySelector('.toast-message');
   let toastTimeout;
+  let statusCheckPromise = null;
 
   // Initialize Language
   applyLanguage(state.appLang);
@@ -449,6 +455,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (swapLangBtn) {
     swapLangBtn.addEventListener('click', () => {
       const temp = sourceLangSelect.value;
+      // "Auto-detect" exists only as a source language, so it cannot be swapped into the target
+      if (!Array.from(targetLangSelect.options).some(o => o.value === temp)) return;
       sourceLangSelect.value = targetLangSelect.value;
       targetLangSelect.value = temp;
       localStorage.setItem('suguanki_source_lang', sourceLangSelect.value);
@@ -587,8 +595,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Check Configuration & Anki Connection
-  async function checkSystemStatus() {
+  // Check Configuration & Anki Connection.
+  // Concurrent calls share one check; background checks (silent) don't show error toasts.
+  function checkSystemStatus({ silent = false } = {}) {
+    if (!statusCheckPromise) {
+      statusCheckPromise = runSystemStatusCheck(silent).finally(() => { statusCheckPromise = null; });
+    }
+    return statusCheckPromise;
+  }
+
+  async function runSystemStatusCheck(silent) {
     try {
       // 1. Check Gemini config
       if (isAndroidApp) {
@@ -632,9 +648,12 @@ document.addEventListener('DOMContentLoaded', () => {
       populateDecks(state.decks);
     } catch (error) {
       console.error('Status check failed:', error);
+      state.ankiConnected = false;
       updateAnkiStatusUI(false, error.message);
       disableAnkiControls();
-      showToast("Anki接続エラー: " + error.message, 'error');
+      if (!silent) {
+        showToast(translations[state.appLang].toast_anki_error + error.message, 'error');
+      }
     }
   }
 
@@ -844,6 +863,8 @@ document.addEventListener('DOMContentLoaded', () => {
     cfLangSelect.addEventListener('change', () => {
       loadCustomFieldsForLang(cfLangSelect.value);
     });
+    // Show the saved fields for the initially selected language
+    loadCustomFieldsForLang(cfLangSelect.value);
   }
 
   if (saveCfBtn) {
@@ -916,12 +937,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!apiKey) throw new Error("API Key is missing from localStorage");
         
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        let prompt = `Analyze the vocabulary word, phrase, or idiom: "${word}" in ${sourceLang}.
-You must return the dictionary base form (原型) of the expression in ${sourceLang} (if it's an idiom or phrasal verb, return its standard base form, e.g., 'kick the bucket', 'look forward to'), its part of speech (品詞) in ${sourceLang} (e.g., Idiom, Phrasal Verb, Noun, Verb, etc.), its pronunciation (発音記号) in IPA format, its meaning in ${targetLang}, the core image/essence (コアイメージ) of the expression in ${targetLang} (keep it concise and clear), the etymology/word origin (語源) of the expression in ${targetLang} (explain prefixes, roots, or origin briefly. If it is a compound word (合成語), explicitly state so and briefly explain its parts. If not applicable or unknown, explicitly state "不明" (Unknown) and provide a very brief explanation. Do not output a single character or empty parentheses), and a helpful example sentence in ${sourceLang} with its translation in ${targetLang}. If the expression has conjugations, declensions, or plural forms, provide an HTML table showing them.`;
+        // "Auto-detect" is a UI value, not a language name: describe it for the prompt
+        const promptSourceLang = sourceLang === 'Auto-detect' ? 'its original language (detect it automatically)' : sourceLang;
+        let prompt = `Analyze the vocabulary word, phrase, or idiom: "${word}" in ${promptSourceLang}.
+You must return the dictionary base form (原型) of the expression in ${promptSourceLang} (if it's an idiom or phrasal verb, return its standard base form, e.g., 'kick the bucket', 'look forward to'), its part of speech (品詞) in ${promptSourceLang} (e.g., Idiom, Phrasal Verb, Noun, Verb, etc.), its pronunciation (発音記号) in IPA format, its meaning in ${targetLang}, the core image/essence (コアイメージ) of the expression in ${targetLang} (keep it concise and clear), the etymology/word origin (語源) of the expression in ${targetLang} (explain prefixes, roots, or origin briefly. If it is a compound word (合成語), explicitly state so and briefly explain its parts. If not applicable or unknown, explicitly state "不明" (Unknown) and provide a very brief explanation. Do not output a single character or empty parentheses), and a helpful example sentence in ${promptSourceLang} with its translation in ${targetLang}. If the expression has conjugations, declensions, or plural forms, provide an HTML table showing them.`;
 
         const properties = {
           baseForm: { type: "STRING" },
-          partOfSpeech: { type: "STRING", description: `The part of speech in ${sourceLang} (e.g., if German, use Substantiv).` },
+          partOfSpeech: { type: "STRING", description: `The part of speech in ${promptSourceLang} (e.g., if German, use Substantiv).` },
           pronunciation: { type: "STRING" },
           gender: { type: "STRING" },
           article: { type: "STRING" },
@@ -974,7 +997,12 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
 
         if (!response.ok) {
           const errText = await response.text();
-          throw new Error(`Gemini API returned HTTP ${response.status}: ${errText}`);
+          let detail = errText;
+          try {
+            const errJson = JSON.parse(errText);
+            if (errJson.error && errJson.error.message) detail = errJson.error.message;
+          } catch (e) { /* not JSON: keep raw text */ }
+          throw new Error(`Gemini API returned HTTP ${response.status}: ${detail}`);
         }
 
         const resData = await response.json();
@@ -1019,7 +1047,12 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       previewPlaceholder.classList.add('hide');
       previewContent.classList.remove('hide');
     } catch (error) {
-      showToast(error.message, 'error');
+      let message = error.message;
+      if (/HTTP 429/.test(message)) {
+        // Free tier quota exceeded: suggest waiting or switching models
+        message = translations[state.appLang].toast_quota_exceeded + '\n' + message;
+      }
+      showToast(message, 'error');
     } finally {
       generateBtn.disabled = false;
       generateBtnText.textContent = translations[state.appLang].generate_btn;
@@ -1143,8 +1176,10 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
       let targetModel = 'AnkiLLM Basic';
       let targetFields = { front: 'Front', back: 'Back' };
 
-      const models = await callAnkiConnect('modelNames');
-      if (!models || !models.includes(targetModel)) {
+      // On Android the native plugin picks the note type itself and only supports
+      // deckNames / createDeck / addNote, so the note type setup is desktop-only.
+      const models = isAndroidApp ? null : await callAnkiConnect('modelNames');
+      if (!isAndroidApp && (!models || !models.includes(targetModel))) {
         await callAnkiConnect('createModel', {
           modelName: targetModel,
           inOrderFields: ["Front", "Back"],
@@ -1171,7 +1206,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
           options: {
             allowDuplicate: false,
           },
-          tags: ['AnkiLLM']
+          tags: ['SuguAnki']
         }
       };
 
@@ -1609,7 +1644,14 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
   async function checkForAndroidUpdate() {
     if (!isAndroidApp) return;
     try {
-      const response = await fetch('https://api.github.com/repos/MICHICOM/AnkiLLM/releases/latest');
+      let response;
+      try {
+        response = await fetch('https://api.github.com/repos/MICHICOM/AnkiLLM/releases/latest');
+      } catch (networkError) {
+        // Offline or GitHub unreachable: skip the background update check silently
+        console.warn('Update check skipped:', networkError.message);
+        return;
+      }
       if (!response.ok) return;
       
       const release = await response.json();
@@ -1642,7 +1684,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
           // Download the APK
           const downloadRes = await Filesystem.downloadFile({
             url: apkAsset.browser_download_url,
-            path: 'AnkiLLM_update.apk',
+            path: 'SuguAnki_update.apk',
             directory: 'CACHE' // Saving to cache directory
           });
           
@@ -1668,7 +1710,7 @@ You must return the dictionary base form (原型) of the expression in ${sourceL
   // Re-check Anki connection when window gains or loses focus if disconnected
   const handleWindowFocusBlur = () => {
     if (!state.ankiConnected) {
-      checkSystemStatus();
+      checkSystemStatus({ silent: true });
     }
   };
   window.addEventListener('focus', handleWindowFocusBlur);

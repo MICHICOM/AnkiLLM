@@ -73,13 +73,33 @@ function createWindow() {
   });
 
   serverProcess.on('error', (err) => {
-    console.error('バックエンドプロセスの起動に失敗しました。', err);
+    log.error('バックエンドプロセスの起動に失敗しました。', err);
   });
 
-  // サーバーの起動を少し待ってからUIを読み込む
-  setTimeout(() => {
+  // サーバーの準備完了通知を待ってからUIを読み込む（通知が来ない場合は10秒後に読み込む）
+  let uiLoaded = false;
+  const loadUi = () => {
+    if (uiLoaded || !mainWindow) return;
+    uiLoaded = true;
     mainWindow.loadURL('http://localhost:3000');
-  }, 1500);
+  };
+  const fallbackTimer = setTimeout(loadUi, 10000);
+
+  serverProcess.on('message', (msg) => {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'ready') {
+      clearTimeout(fallbackTimer);
+      loadUi();
+    } else if (msg.type === 'error') {
+      clearTimeout(fallbackTimer);
+      log.error('バックエンドサーバーの起動に失敗しました:', msg.message);
+      const detail = msg.code === 'EADDRINUSE'
+        ? 'ポート3000が他のアプリで使用されています。該当アプリを終了してから再度起動してください。'
+        : msg.message;
+      dialog.showErrorBox('SuguAnki を起動できませんでした', detail);
+      app.quit();
+    }
+  });
 
   mainWindow.on('closed', () => {
     mainWindow = null;
