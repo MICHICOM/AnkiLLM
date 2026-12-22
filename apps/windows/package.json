@@ -1,6 +1,6 @@
 {
   "name": "@suguanki/windows",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "SuguAnki Desktop App",
   "main": "main.js",
   "author": "MICHICOM",
@@ -22,7 +22,7 @@
     "publish": {
       "provider": "github",
       "owner": "MICHICOM",
-      "repo": "SuguAnki"
+      "repo": "AnkiLLM"
     },
     "appId": "com.michi.suguanki",
     "productName": "SuguAnki",
@@ -37,6 +37,7 @@
       ]
     },
     "nsis": {
+      "artifactName": "${productName}-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": true
     },
     "extraResources": [

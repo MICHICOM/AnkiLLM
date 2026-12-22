@@ -116,6 +116,7 @@ function migrateFromAnkiLLM() {
   const newEnvPath = path.join(newUserDataPath, '.env');
   const oldEnvPath = path.join(oldUserDataPath, '.env');
 
+  // 1. APIキー (.env) の引き継ぎ
   if (!fs.existsSync(newEnvPath) && fs.existsSync(oldEnvPath)) {
     try {
       if (!fs.existsSync(newUserDataPath)) {
@@ -128,10 +129,27 @@ function migrateFromAnkiLLM() {
     }
   }
 
+  // 2. アプリ内設定 (localStorage: デッキ・モデル・カスタムフィールド・履歴など) の引き継ぎ
+  //    画面は同じ http://localhost:3000 を読み込むので、フォルダごとコピーすればそのまま読める
+  const oldLocalStorage = path.join(oldUserDataPath, 'Local Storage');
+  const newLocalStorage = path.join(newUserDataPath, 'Local Storage');
+  if (!fs.existsSync(newLocalStorage) && fs.existsSync(oldLocalStorage)) {
+    try {
+      fs.cpSync(oldLocalStorage, newLocalStorage, { recursive: true });
+      log.info('Migrated Local Storage from AnkiLLM to SuguAnki.');
+    } catch (err) {
+      log.error('Failed to migrate Local Storage', err);
+    }
+  }
+
+  // 3. 旧 AnkiLLM のアンインストール (上記のコピーが終わってから実行する)
   const localAppData = path.join(app.getPath('appData'), '../Local');
-  const oldUninstallerPath = path.join(localAppData, 'Programs', 'ankillm', 'Uninstall AnkiLLM.exe');
+  const candidateDirs = ['ankillm', 'ankillm-windows', 'ankillmwindows', '@ankillmwindows', 'AnkiLLM'];
+  const oldUninstallerPath = candidateDirs
+    .map(dir => path.join(localAppData, 'Programs', dir, 'Uninstall AnkiLLM.exe'))
+    .find(p => fs.existsSync(p));
   
-  if (fs.existsSync(oldUninstallerPath)) {
+  if (oldUninstallerPath) {
     log.info('Found old AnkiLLM uninstaller. Running silently to clean up...');
     exec(`"${oldUninstallerPath}" /S`, (error, stdout, stderr) => {
       if (error) {

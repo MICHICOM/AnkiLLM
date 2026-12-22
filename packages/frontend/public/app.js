@@ -222,7 +222,31 @@ const cardSubtitles = {
   Arabic: { meaning: "المعنى", coreImage: "الصورة الأساسية", etymology: "أصل الكلمة", example: "مثال", inflectionTable: "جدول التصريف" }
 };
 
+// Carry over settings saved by AnkiLLM (v1.0.2 and earlier used the "anki_llm_" prefix),
+// including the Android API key, so users don't have to set everything up again.
+function migrateLegacyStorageKeys() {
+  const OLD_PREFIX = 'anki_llm_';
+  const NEW_PREFIX = 'suguanki_';
+  try {
+    const oldKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(OLD_PREFIX)) oldKeys.push(key);
+    }
+    oldKeys.forEach(oldKey => {
+      const newKey = NEW_PREFIX + oldKey.slice(OLD_PREFIX.length);
+      if (localStorage.getItem(newKey) === null) {
+        localStorage.setItem(newKey, localStorage.getItem(oldKey));
+      }
+    });
+  } catch (e) {
+    console.warn('Failed to migrate legacy settings:', e);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  migrateLegacyStorageKeys();
+
   // Application State
   const state = {
     ankiConnected: false,
@@ -1629,7 +1653,7 @@ You must return the dictionary base form (原型) of the expression in ${promptS
   }
 
   // --- Android Auto Updater ---
-  const CURRENT_APP_VERSION = "v1.0.3"; // Update this when releasing a new version
+  const CURRENT_APP_VERSION = "v1.0.4"; // Update this when releasing a new version
 
   // Returns true if version a is newer than version b (e.g. "1.0.4" > "1.0.3")
   function isNewerVersion(a, b) {
